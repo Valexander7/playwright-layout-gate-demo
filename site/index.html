@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout starter fixture</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font: 16px system-ui; }
+main { max-width: 960px; margin-inline: auto; }
+section { padding: 16px; border: 1px solid #555; border-radius: 8px; }
+[data-layout-card="feature"] { margin-bottom: 16px; }
+.grid { display: grid; align-items: start; gap: 16px; }
+@media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+footer { margin-top: 700px; display: flex; gap: 12px; }
+footer a { padding: 5px; }
+:focus-visible { outline: 2px solid #2b5dff; outline-offset: 2px; }
+[data-layout-dock] { position: fixed; right: 12px; bottom: 12px; padding: 12px; z-index: 10; background: #ddd; }
+</style>
+</head>
+<body>
+<main>
+<section data-layout-card="feature"><h1>Featured card</h1></section>
+<div class="grid">
+<section data-layout-card="first"><div data-layout-content>Short card</div></section>
+<section data-layout-card="second"><div>Longer card<br>Another line</div></section>
+</div>
+</main>
+<footer>
+<a data-layout-previous-link href="./">Home</a>
+<a data-layout-footer-link href="./contact/">Contact</a>
+</footer>
+<button data-layout-dock type="button">Chat</button>
+</body>
+</html>

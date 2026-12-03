@@ -1,0 +1,11 @@
+{
+  "name": "playwright-layout-gate-demo",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test:layout": "playwright test --config=playwright.layout.config.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2"
+  }
+}
