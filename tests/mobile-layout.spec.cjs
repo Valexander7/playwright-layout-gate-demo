@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { measureLayout, pixelTolerance } = require('../lib/layout.cjs');
 
 // Replace these example routes, selectors and spacing values with the site's own.
 const scenario = {
@@ -94,11 +95,9 @@ for (const { name, viewport, gaps } of profiles) {
       const response = await page.goto(scenario.path);
       expect(response?.ok(), `Load ${scenario.path} from the release build`).toBe(true);
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
-      const { width, scroll } = await page.evaluate(() => ({
-        width: innerWidth, scroll: document.documentElement.scrollWidth,
-      }));
+      const { width, scrollWidth } = await measureLayout(page);
       expect(width, 'Mobile viewport uses the configured CSS width').toBe(viewport.width);
-      expect(scroll, 'Page has no sideways scroll').toBeLessThanOrEqual(width + 1);
+      expect(scrollWidth, 'Page has no sideways scroll').toBeLessThanOrEqual(width + pixelTolerance);
     });
 
     test('cards have even gaps and fit their content', async ({ page }) => {

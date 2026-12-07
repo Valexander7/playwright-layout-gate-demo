@@ -1,9 +1,29 @@
 {
-  "name": "playwright-layout-gate-demo",
-  "private": true,
+  "name": "mobile-layout-gate",
+  "version": "0.1.0",
+  "description": "Check websites for page-wide overflow and hidden keyboard focus at mobile widths",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Valexander7/playwright-layout-gate-demo.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "layout-gate": "bin/layout-gate.cjs"
+  },
+  "files": [
+    "bin/layout-gate.cjs",
+    "lib/layout.cjs"
+  ],
   "scripts": {
     "build": "node build.cjs",
-    "test:layout": "playwright test --config=playwright.layout.config.cjs"
+    "test:layout": "playwright test --config=playwright.layout.config.cjs",
+    "test:cli": "node --test tests/cli.test.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.58.2"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2"
